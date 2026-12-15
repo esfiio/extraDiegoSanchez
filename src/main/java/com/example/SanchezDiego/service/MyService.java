@@ -25,17 +25,14 @@ public class MyService {
         persona.setPrimerApellido(payload.getPrimerApellido());
         persona.setSegundoApellido(payload.getSegundoApellido());
         persona.setEdad(payload.getEdad());
+        persona.setCorreo(payload.getCorreo());
 
         return personaRepository.save(persona);
     }
 
-    public Persona Actualizar(PersonaDTO payload) {
+    public Persona Actualizar(PersonaDTO payload, Long id) {
 
-        Persona persona = new Persona();
-
-        if (!personaRepository.existsById(persona.getId())) {
-            throw new RuntimeException("persona no encontrada");
-        }
+        Persona persona = personaRepository.findById(id).orElseThrow( () -> new RuntimeException("persona no encontrada"));
 
         persona.setNombre(payload.getNombre());
         persona.setPrimerApellido(payload.getPrimerApellido());
@@ -46,11 +43,13 @@ public class MyService {
         return personaRepository.save(persona);
     }
 
-    public Persona ConsultarPorID(Persona persona) {
+    public List<Persona> ConsultarTodos(){
+        return personaRepository.findAll();
+    }
 
-        persona = personaRepository.findById();
+    public Persona ConsultarPorID(Long id) {
 
-        return persona;
+        return personaRepository.findById(id).orElseThrow( () -> new RuntimeException("persona no encontrada"));
     }
 
 }

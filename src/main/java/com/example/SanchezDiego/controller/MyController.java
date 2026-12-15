@@ -7,6 +7,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/controller")
 @CrossOrigin("*")
@@ -18,18 +20,23 @@ public class MyController {
         this.servicio = servicio;
     }
 
-    @PostMapping
-    public ResponseEntity<MyService> post(@RequestBody @Valid PersonaDTO payload){
+    @PostMapping("/persona")
+    public ResponseEntity<Persona> Registrar(@RequestBody @Valid PersonaDTO payload){
         return ResponseEntity.status(201).body(servicio.Registrar(payload));
     }
 
-    @PostMapping
-    public ResponseEntity<MyService> post(@RequestBody @Valid PersonaDTO payload){
-        return ResponseEntity.status(201).body(servicio.Actualizar(payload));
+    @PatchMapping("/persona/{id}")
+    public ResponseEntity<Persona> Actualizar(@RequestBody @Valid PersonaDTO payload, @PathVariable Long id){
+        return ResponseEntity.status(201).body(servicio.Actualizar(payload, id));
     }
 
-    @PostMapping
-    public ResponseEntity<MyService> post(@RequestBody @Valid PersonaDTO payload){
-        return ResponseEntity.status(201).body(servicio.ConsultarPorID());
+    @GetMapping("/persona")
+    public ResponseEntity<List<Persona>> ConsultarTodos() {
+        return ResponseEntity.status(201).body(servicio.ConsultarTodos());
+    }
+
+    @GetMapping("/persona/{id}")
+    public ResponseEntity<Persona> ConsultarPorId(@PathVariable Long id){
+        return ResponseEntity.status(201).body(servicio.ConsultarPorID(id));
     }
 }

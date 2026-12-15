@@ -3,6 +3,7 @@ package com.example.SanchezDiego.controller.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,8 +23,9 @@ public class PersonaDTO {
 
     private String segundoApellido;
 
+    @NotNull
     @Min(value = 18, message = "la edad minima es 18")
-    private int edad;
+    private Integer edad;
 
     @Email(message = "no es el formato correcto")
     private String correo;
